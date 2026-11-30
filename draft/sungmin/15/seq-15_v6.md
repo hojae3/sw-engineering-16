@@ -50,7 +50,7 @@ sequenceDiagram
     end
 
     par 출석 학생마다 병렬 모니터링
-        loop 귀가 확인 전까지 주기적 확인
+        loop
             안심->>위치: 10: 현재위치조회(학생ID: int): Point
             위치-->>안심: 
             안심->>안심: 11: 자택거리계산(현재위치: Point, 자택위치: Point): double
@@ -60,15 +60,15 @@ sequenceDiagram
                 스케줄러-->>안심: 
                 안심-)사후관리UI: 13: 메시지알림(학생ID: int, 메시지: String)
                 사후관리UI-)학생: 14: 메시지알림
-                Note over 안심: 해당 학생 모니터링 종료
+                Note over 안심: 해당 학생 처리 종료
             end
-        end
-    and 귀가 마감 시각 도달 시
-        opt 귀가 마감 시각까지 미귀가
-            스케줄러-)안심: 15: 귀가마감시각도달(학생ID: int)
-            안심-)사후관리UI: 16: 메시지알림(학생ID: int, 메시지: String)
-            사후관리UI-)학생: 17: 메시지알림
-            Note over 안심: 해당 학생 모니터링 종료
+
+            break 귀가 마감 시각 도달
+                스케줄러-)안심: 15: 귀가마감시각도달(학생ID: int)
+                안심-)사후관리UI: 16: 메시지알림(학생ID: int, 메시지: String)
+                사후관리UI-)학생: 17: 메시지알림
+                Note over 안심: 해당 학생 처리 종료
+            end
         end
     end
     deactivate 안심
