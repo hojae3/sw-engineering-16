@@ -23,10 +23,8 @@ classDiagram
         -모임ID: int
         -모임종료시각: datetime
         -출석학생목록: List~int~
-        -현재위치: Point
-        -자택위치: Point
-        -추정이동시간: int
-        -귀가마감시각: datetime
+        -자택위치목록: List~Point~
+        -귀가마감시각목록: List~datetime~
         +모임종료감지(int, datetime)
         -이동시간계산(Point, Point) int
         -귀가마감시각계산(datetime, int) datetime
@@ -72,6 +70,7 @@ classDiagram
 - 매개변수는 자료형만 적었다 (FEEDBACK #16).
 - `DB`는 하나로 두고, 이 시퀀스에서 직접 조회하는 테이블(`출석`, `프로필`)만 `테이블종류` enum에 적었다. (`1번 모임종료감지`는 Found Message 출처이므로 `presentation/RULES.md` 기준상 넣지 않았다.)
 - `Point` 속성은 [classes/Point.md](../../../../classes/Point.md)의 `위도`, `경도`를 따랐다.
+- 출석 학생이 여러 명일 때 학생별 값을 보관하도록 `자택위치목록: List~Point~`, `귀가마감시각목록: List~datetime~`으로 두었으며, 일회성 계산값(`현재위치`, `추정이동시간`)은 속성에 저장하지 않았다 (FEEDBACK #25).
 
 ## 메시지 ↔ 연산 대조표
 
